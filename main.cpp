@@ -61,6 +61,19 @@ class Stack {
     ~Stack() {
         cout << "Stack destroyed." << endl;
     }
+
+    //calculating average of array elements
+
+    int array[10] = {1,2,3,4,5,6,7,8,9,10};
+    int sum = 0;
+    double average = 0.0;
+
+    void calculateAverage() {
+        for (int i = 0; i < 10; i++) {
+            sum += array[i];
+        }
+        average = (double)sum / 10;
+    }
 };
 int main() {
     Stack s;
@@ -68,6 +81,8 @@ int main() {
     s.push(10);
     s.push(20);
     s.push(30);
+    s.calculateAverage();
+    cout << "Average of array elements is: " << s.average << endl;
 
     cout << "Top element is: " << s.peek() << endl;
     s.pop();
